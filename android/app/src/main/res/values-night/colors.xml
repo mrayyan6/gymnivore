@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#07080A</color>
+    <color name="widget">#0B0D11</color>
+    <color name="card">#13161C</color>
+    <color name="line">#262B34</color>
+    <color name="ink">#F5F2EA</color>
+    <color name="soft">#A4A9B2</color>
+    <color name="accent">#FFD23F</color>
+    <color name="bad">#FF8A80</color>
+    <color name="kcal_in">#FFD23F</color>
+    <color name="over_edge">#A4A9B2</color>
+    <color name="chest">#FF7A70</color>
+    <color name="back">#7BA3FF</color>
+    <color name="shoulders">#F2C53D</color>
+    <color name="biceps">#63CF8D</color>
+    <color name="triceps">#BD93F7</color>
+    <color name="forearms">#F0985A</color>
+    <color name="abs">#4FC8D3</color>
+    <color name="legs">#A9B4C4</color>
+    <color name="glow_chest">#80B92D25</color>
+    <color name="glow_back">#801D55D8</color>
+    <color name="glow_shoulders">#808A6200</color>
+    <color name="glow_biceps">#801A7340</color>
+    <color name="glow_triceps">#807A3FC0</color>
+    <color name="glow_forearms">#80A04F18</color>
+    <color name="glow_abs">#800B727D</color>
+    <color name="glow_legs">#8055606E</color>
+    <bool name="light_bars">false</bool>
+</resources>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gym Coach</string>
+    <!-- CHANGE THIS: the address of your own site, without a slash at the end. It is here twice. -->
+    <string name="site">https://gym-coach.example.com</string>
+    <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://gym-coach.example.com\" } }]</string>
+    <string name="no_browser">Install a browser to open Gym Coach.</string>
+
+    <string name="widget_description">Today\'s workout, the next exercise and what is left to eat</string>
+    <string name="refresh">Refresh</string>
+    <string name="refreshing">Refreshing</string>
+    <string name="next_label">Next up</string>
+    <string name="sets_label">sets done</string>
+    <string name="add_token">Tap to paste your Gym Coach token.</string>
+    <string name="loading">Loading</string>
+
+    <string name="setup_title">Gym Coach widget</string>
+    <string name="setup_help">In Gym Coach, open Settings, then Home screen widget, and add this phone. Copy the token and paste it here.</string>
+    <string name="setup_token">Token</string>
+    <string name="setup_keep">A token is already saved on this phone. Leave the box empty to keep it.</string>
+    <string name="setup_wrong">That is not a full token. Copy it again from Gym Coach.</string>
+    <string name="setup_failed">This phone could not store the token safely. Try again.</string>
+    <string name="setup_testing">Testing the token</string>
+    <string name="setup_refused">Gym Coach did not accept this token. Make a new one in Settings, and check that you copied all of it.</string>
+    <string name="setup_unreachable">The token is saved, but Gym Coach could not be reached (%1$s). Check your internet, then tap Save again.</string>
+    <string name="setup_save">Save</string>
+    <string name="setup_cancel">Cancel</string>
+
+    <string name="reminder_title">Workout reminders</string>
+    <string name="reminder_help">In the morning you see what is planned. In the evening Gym Coach asks if you have done it, but only when your workout is not logged yet. Never on rest days.</string>
+    <string name="reminder_is_on">Reminders are on.</string>
+    <string name="reminder_is_off">Reminders are off.</string>
+    <string name="reminder_morning">Morning</string>
+    <string name="reminder_evening">Evening</string>
+    <string name="reminder_on">Turn on reminders</string>
+    <string name="reminder_save">Save</string>
+    <string name="reminder_off">Turn off reminders</string>
+    <string name="reminder_no">No reminders</string>
+    <string name="reminder_no_token">Reminders use the numbers of the widget. Add the Gym Coach widget to your home screen first.</string>
+    <string name="reminder_blocked">This phone does not allow notifications from Gym Coach. Allow them in the phone settings, then come back.</string>
+    <string name="reminder_settings">Open the phone settings</string>
+    <string name="reminder_channel">Workout reminders</string>
+    <string name="reminder_done">Yes, done</string>
+    <string name="reminder_not_yet">Not yet</string>
+    <string name="reminder_not_today">Not today</string>
+
+    <string name="health_title">Samsung Health</string>
+    <string name="health_help">Gym Coach reads your steps and workouts such as football, a run or a walk, with their time, distance and calories. On a day with a lot of moving your calorie target goes up. It only reads, and it does not read anything else.</string>
+    <string name="health_steps">First, in Samsung Health: open Settings, then Health Connect, and allow steps and exercise. Then tap Connect here.</string>
+    <string name="health_on">Connected. Your steps are sent by themselves, every few hours and at 11:59 PM.</string>
+    <string name="health_only_open">Connected, but only while the app is open. Tap the button to also allow it in the background. If nothing happens, open Health Connect, then App permissions, then Gym Coach, and allow access in the background there.</string>
+    <string name="health_only_open_old">Connected, but only while the app is open. Update Android or Health Connect to also send your steps in the background.</string>
+    <string name="health_allow_background">Allow in the background</string>
+    <string name="health_off">Not connected.</string>
+    <string name="health_old">This needs Android 14 or newer. You can still add sport by hand in Gym Coach.</string>
+    <string name="health_missing">Samsung Health was not found on this phone.</string>
+    <string name="health_connect">Connect</string>
+    <string name="health_check">Check again</string>
+    <string name="health_samsung">Open Samsung Health</string>
+    <string name="health_open">Open Health Connect</string>
+    <string name="health_close">Close</string>
+    <string name="health_reading">Reading</string>
+    <string name="done_mark">Done</string>
+
+    <!-- Only shown in the widget picker -->
+    <string name="sample_workout">Back and chest</string>
+    <string name="sample_abs">Abs</string>
+    <string name="sample_chest">Chest</string>
+    <string name="sample_back">Back</string>
+    <string name="sample_exercise">Lat pulldown</string>
+    <string name="sample_target">40 kg x 10</string>
+    <string name="sample_row_1">Seated cable row</string>
+    <string name="sample_row_1_target">35 kg x 10</string>
+    <string name="sample_row_2">Incline barbell press</string>
+    <string name="sample_row_2_target">30 kg x 10</string>
+    <string name="sample_row_3">Machine fly</string>
+    <string name="sample_row_3_target">25 kg x 12</string>
+    <string name="sample_row_4">Cable crunch</string>
+    <string name="sample_row_4_target">15 kg x 15</string>
+    <string name="sample_sets">4 of 16</string>
+    <string name="sample_kcal">1,200</string>
+    <string name="sample_kcal_label">kcal left</string>
+    <string name="sample_protein">50 g</string>
+    <string name="sample_protein_label">protein left</string>
+    <string name="sample_goal">2 of 4 workouts this week. Goal: back</string>
+    <string name="sample_status">Updated 18:30</string>
+</resources>

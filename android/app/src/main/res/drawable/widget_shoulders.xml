@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card with a soft light in the colour of today's muscle. In the light theme the light is off. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/widget" />
+            <corners android:radius="@dimen/widget_corner" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:type="radial" android:centerX="0.85" android:centerY="0" android:gradientRadius="230dp" android:startColor="@color/glow_shoulders" android:endColor="@color/glow_end_shoulders" />
+            <corners android:radius="@dimen/widget_corner" />
+        </shape>
+    </item>
+</layer-list>

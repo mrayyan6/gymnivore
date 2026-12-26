@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+    </style>
+
+    <!-- Sizes are the ones for a widget of 4 by 2. WidgetViews.kt sets them again for every other size. -->
+    <style name="Widget">
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="Widget.Title">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Soft">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/soft</item>
+    </style>
+    <style name="Widget.Brand">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Text">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- On the solid card of the next exercise -->
+    <style name="Widget.Label">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/on_fill_soft</item>
+    </style>
+    <style name="Widget.Name">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/on_fill</item>
+    </style>
+    <!-- Narrow letters, like the numbers in the app -->
+    <style name="Widget.Number">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Target" parent="Widget.Number">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@color/on_fill</item>
+    </style>
+    <style name="Widget.Ring" parent="@android:style/Widget.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:minHeight">10dp</item>
+        <item name="android:maxHeight">200dp</item>
+        <item name="android:indeterminateOnly">false</item>
+        <item name="android:max">100</item>
+    </style>
+</resources>

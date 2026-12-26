@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WidgetViews.kt hides rows and changes text sizes to fit the height. The next exercise takes all the height that is left. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_back"
+    android:clipToOutline="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView android:id="@+id/workout" style="@style/Widget.Title" android:layout_marginEnd="28dp" android:text="@string/sample_workout" android:textSize="26sp" />
+
+        <LinearLayout
+            android:id="@+id/muscles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal">
+            <TextView style="@style/Widget.Soft" android:layout_width="wrap_content" android:layout_marginEnd="10dp" android:drawableStart="@drawable/plate_back" android:drawablePadding="4dp" android:text="@string/sample_back" />
+            <TextView style="@style/Widget.Soft" android:layout_width="wrap_content" android:layout_marginEnd="10dp" android:drawableStart="@drawable/plate_chest" android:drawablePadding="4dp" android:text="@string/sample_chest" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/next"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="7dp"
+            android:layout_weight="1"
+            android:background="@drawable/next_back"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="4dp">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/next_label" style="@style/Widget.Label" android:text="@string/next_label" />
+                <TextView android:id="@+id/next_name" style="@style/Widget.Name" android:text="@string/sample_exercise" />
+                <TextView android:id="@+id/next_target_below" style="@style/Widget.Target" android:text="@string/sample_target" />
+            </LinearLayout>
+            <TextView android:id="@+id/next_target" style="@style/Widget.Target" android:layout_width="wrap_content" android:layout_marginStart="10dp" android:visibility="gone" />
+            <ImageView android:id="@+id/figure" android:layout_width="124dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:contentDescription="@null" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/fig_lat_pulldown" />
+        </LinearLayout>
+
+        <!-- The other exercises of today, when the widget is tall -->
+        <LinearLayout android:id="@+id/list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="vertical" android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:baselineAligned="false" android:gravity="center_vertical" android:orientation="horizontal">
+                <FrameLayout android:id="@+id/sets_box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp">
+                    <FrameLayout android:layout_width="38dp" android:layout_height="38dp">
+                        <ProgressBar android:id="@+id/sets_ring" style="@style/Widget.Ring" android:progress="24" android:progressDrawable="@drawable/ring_sets" />
+                    </FrameLayout>
+                </FrameLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/sets" style="@style/Widget.Number" android:text="@string/sample_sets" />
+                    <TextView android:id="@+id/sets_label" style="@style/Widget.Soft" android:text="@string/sets_label" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:baselineAligned="false" android:gravity="center_vertical" android:orientation="horizontal">
+                <FrameLayout android:id="@+id/kcal_box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp">
+                    <FrameLayout android:layout_width="38dp" android:layout_height="38dp">
+                        <ProgressBar android:id="@+id/kcal_ring" style="@style/Widget.Ring" android:progress="96" android:progressDrawable="@drawable/ring_in" />
+                        <ProgressBar android:id="@+id/kcal_ring_low" style="@style/Widget.Ring" android:progressDrawable="@drawable/ring_low" android:visibility="gone" />
+                        <ProgressBar android:id="@+id/kcal_ring_over" style="@style/Widget.Ring" android:progress="100" android:progressDrawable="@drawable/ring_over" android:visibility="gone" />
+                    </FrameLayout>
+                </FrameLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/kcal" style="@style/Widget.Number" android:text="@string/sample_kcal" />
+                    <TextView android:id="@+id/kcal_label" style="@style/Widget.Soft" android:text="@string/sample_kcal_label" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:baselineAligned="false" android:gravity="center_vertical" android:orientation="horizontal">
+                <FrameLayout android:id="@+id/protein_box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp">
+                    <FrameLayout android:layout_width="38dp" android:layout_height="38dp">
+                        <ProgressBar android:id="@+id/protein_ring" style="@style/Widget.Ring" android:progress="54" android:progressDrawable="@drawable/ring_protein" />
+                    </FrameLayout>
+                </FrameLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/protein" style="@style/Widget.Number" android:text="@string/sample_protein" />
+                    <TextView android:id="@+id/protein_label" style="@style/Widget.Soft" android:text="@string/sample_protein_label" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/goal" style="@style/Widget.Soft" android:layout_marginTop="5dp" android:text="@string/sample_goal" />
+    </LinearLayout>
+
+    <!-- Lies over the title, so it can be big enough to hit without taking a row -->
+    <ImageView
+        android:id="@+id/refresh"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:contentDescription="@string/refresh"
+        android:paddingBottom="4dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_refresh" />
+</FrameLayout>

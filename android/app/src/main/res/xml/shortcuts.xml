@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/ic_mark"
+        android:shortcutId="reminders"
+        android:shortcutShortLabel="@string/reminder_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.mrayyan6.gymcoach.ReminderActivity"
+            android:targetPackage="com.mrayyan6.gymcoach" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same colours as src/ui/theme.css -->
+<resources>
+    <color name="bg">#FFF6E6</color>
+    <color name="widget">#FFF6E6</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#E4D9C2</color>
+    <color name="ink">#191C21</color>
+    <color name="soft">#5B5F66</color>
+    <color name="accent">#1D55D8</color>
+    <color name="main">#FFD23F</color>
+    <color name="on_main">#191C21</color>
+    <color name="bad">#B3261E</color>
+    <color name="kcal_in">#E0A800</color>
+    <!-- Too many calories: black, with an edge so it shows on the dark widget -->
+    <color name="over">#000000</color>
+    <color name="over_edge">#000000</color>
+    <color name="icon_background">#0B0D11</color>
+    <!-- One plate colour for each muscle, for text and rings -->
+    <color name="chest">#C8342B</color>
+    <color name="back">#1D55D8</color>
+    <color name="shoulders">#946A00</color>
+    <color name="biceps">#1C7A43</color>
+    <color name="triceps">#7A3FC0</color>
+    <color name="forearms">#A8541A</color>
+    <color name="abs">#0B7A85</color>
+    <color name="legs">#5A6472</color>
+    <!-- The same as solid cards with white text, in both themes -->
+    <color name="on_fill">#FFFFFF</color>
+    <color name="on_fill_soft">#D9FFFFFF</color>
+    <color name="fill_chest">#B92D25</color>
+    <color name="fill_back">#1D55D8</color>
+    <color name="fill_shoulders">#8A6200</color>
+    <color name="fill_biceps">#1A7340</color>
+    <color name="fill_triceps">#7A3FC0</color>
+    <color name="fill_forearms">#A04F18</color>
+    <color name="fill_abs">#0B727D</color>
+    <color name="fill_legs">#55606E</color>
+    <!-- The light behind the widget, only in the dark theme -->
+    <color name="glow_chest">#00B92D25</color>
+    <color name="glow_end_chest">#00B92D25</color>
+    <color name="glow_back">#001D55D8</color>
+    <color name="glow_end_back">#001D55D8</color>
+    <color name="glow_shoulders">#008A6200</color>
+    <color name="glow_end_shoulders">#008A6200</color>
+    <color name="glow_biceps">#001A7340</color>
+    <color name="glow_end_biceps">#001A7340</color>
+    <color name="glow_triceps">#007A3FC0</color>
+    <color name="glow_end_triceps">#007A3FC0</color>
+    <color name="glow_forearms">#00A04F18</color>
+    <color name="glow_end_forearms">#00A04F18</color>
+    <color name="glow_abs">#000B727D</color>
+    <color name="glow_end_abs">#000B727D</color>
+    <color name="glow_legs">#0055606E</color>
+    <color name="glow_end_legs">#0055606E</color>
+    <bool name="light_bars">true</bool>
+</resources>

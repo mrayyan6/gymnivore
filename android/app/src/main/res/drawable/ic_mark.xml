@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app icon without its background -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="50"
+    android:viewportHeight="50">
+    <path
+        android:pathData="M3.50,25.00a21.5,21.5 0 1,0 43.0,0a21.5,21.5 0 1,0 -43.0,0"
+        android:strokeWidth="4.6"
+        android:strokeColor="@color/line"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M10.00,25.00a15,15 0 1,0 30,0a15,15 0 1,0 -30,0"
+        android:strokeWidth="4.6"
+        android:strokeColor="@color/line"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M25.00 3.50A21.5 21.5 0 1,1 3.83 21.27"
+        android:strokeWidth="4.6"
+        android:strokeColor="@color/main"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M25.00 10.00A15 15 0 1,1 19.87 39.10"
+        android:strokeWidth="4.6"
+        android:strokeColor="@color/back"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="@color/ink"
+        android:pathData="M21.23,27.48L27.48,21.23L28.77,22.52L22.52,28.77ZM17.55,26.20L18.11,25.64A0.91,0.91 0 0 1 19.39,25.64L24.36,30.61A0.91,0.91 0 0 1 24.36,31.89L23.80,32.45A0.91,0.91 0 0 1 22.52,32.45L17.55,27.48A0.91,0.91 0 0 1 17.55,26.20ZM25.64,18.11L26.20,17.55A0.91,0.91 0 0 1 27.48,17.55L32.45,22.52A0.91,0.91 0 0 1 32.45,23.80L31.89,24.36A0.91,0.91 0 0 1 30.61,24.36L25.64,19.39A0.91,0.91 0 0 1 25.64,18.11ZM16.91,29.04L17.19,28.77A0.78,0.78 0 0 1 18.29,28.77L21.23,31.71A0.78,0.78 0 0 1 21.23,32.81L20.96,33.09A0.78,0.78 0 0 1 19.85,33.09L16.91,30.15A0.78,0.78 0 0 1 16.91,29.04ZM28.77,17.19L29.04,16.91A0.78,0.78 0 0 1 30.15,16.91L33.09,19.85A0.78,0.78 0 0 1 33.09,20.96L32.81,21.23A0.78,0.78 0 0 1 31.71,21.23L28.77,18.29A0.78,0.78 0 0 1 28.77,17.19Z" />
+</vector>
