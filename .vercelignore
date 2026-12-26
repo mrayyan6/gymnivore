@@ -1,0 +1,6 @@
+/data
+supabase
+**/*.test.ts
+/android
+/docs
+/.github
