@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import android.app.AlarmManager
 import android.app.NotificationManager
@@ -32,11 +32,11 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val RING = "com.mrayyan6.gymcoach.RING"
+        const val RING = "com.mrayyan6.gymnivore.RING"
         /** Time to send the steps of the whole day */
-        const val NIGHT = "com.mrayyan6.gymcoach.NIGHT"
-        const val NOT_YET = "com.mrayyan6.gymcoach.NOT_YET"
-        const val NOT_TODAY = "com.mrayyan6.gymcoach.NOT_TODAY"
+        const val NIGHT = "com.mrayyan6.gymnivore.NIGHT"
+        const val NOT_YET = "com.mrayyan6.gymnivore.NOT_YET"
+        const val NOT_TODAY = "com.mrayyan6.gymnivore.NOT_TODAY"
         const val KIND = "kind"
         private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 

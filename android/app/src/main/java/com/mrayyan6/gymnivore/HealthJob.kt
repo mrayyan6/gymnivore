@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import android.app.AlarmManager
 import android.app.PendingIntent

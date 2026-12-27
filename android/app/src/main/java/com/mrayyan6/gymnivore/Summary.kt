@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import java.time.Instant
 import java.time.LocalDate
@@ -109,7 +109,7 @@ object WidgetText {
     }
 
     /** How full a bar is, from 0 to 100. null means there is nothing to compare with, so no bar. */
-    /** Up to this much under or over the target is fine. The same as KCAL_RANGE in widgets/scriptable/GymCoach.js */
+    /** Up to this much under or over the target is fine. The same as KCAL_RANGE in widgets/scriptable/Gymnivore.js */
     private const val KCAL_RANGE = 200
     fun kcalRange(s: Summary): Range = (s.kcalLeft ?: 0).let { if (it > KCAL_RANGE) Range.LOW else if (it < -KCAL_RANGE) Range.OVER else Range.IN }
 
@@ -143,15 +143,15 @@ object WidgetText {
         return when (outcome) {
             Outcome.OK -> updated
             Outcome.OFFLINE -> "$updated. Offline"
-            Outcome.REFUSED -> "$updated. Open Gym Coach"
+            Outcome.REFUSED -> "$updated. Open Gymnivore"
         }
     }
 
     /** Shown when there are no numbers yet. */
     fun empty(outcome: Outcome, why: String = ""): String = when (outcome) {
         Outcome.OK -> "Loading"
-        Outcome.OFFLINE -> "Gym Coach could not be reached${if (why.isEmpty()) "" else " ($why)"}. Tap refresh to try again."
-        Outcome.REFUSED -> "No numbers for today yet. Open Gym Coach once, or check that the token is still active."
+        Outcome.OFFLINE -> "Gymnivore could not be reached${if (why.isEmpty()) "" else " ($why)"}. Tap refresh to try again."
+        Outcome.REFUSED -> "No numbers for today yet. Open Gymnivore once, or check that the token is still active."
     }
 
     private fun sentence(text: String) = text.take(1) + text.drop(1).lowercase(Locale.UK)

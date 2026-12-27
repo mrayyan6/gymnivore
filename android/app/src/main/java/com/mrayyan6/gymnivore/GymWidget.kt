@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -30,7 +30,7 @@ class GymWidget : AppWidgetProvider() {
     }
 
     companion object {
-        private const val REFRESH = "com.mrayyan6.gymcoach.REFRESH"
+        private const val REFRESH = "com.mrayyan6.gymnivore.REFRESH"
 
         fun refreshIntent(context: Context): Intent = Intent(context, GymWidget::class.java).setAction(REFRESH)
 

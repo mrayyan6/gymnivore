@@ -10,7 +10,7 @@ import { Choice } from '@/screens/plan/controls'
 import { useAction } from '@/screens/plan/useAction'
 import { Button, Card, Field, Notice, Sheet } from '@/ui/kit'
 import { createToken, LABEL_MAX } from '@/widget/token'
-import script from '../../../widgets/scriptable/GymCoach.js?raw'
+import script from '../../../widgets/scriptable/Gymnivore.js?raw'
 
 type Phone = 'android' | 'iphone'
 interface Made { id: string; token: string }
@@ -77,8 +77,8 @@ function AddPhone({ onClose }: { onClose: () => void }) {
 }
 
 const STEPS: Record<Phone, string[]> = {
-  android: ['Install the Gym Coach app on the phone.', 'Hold an empty spot on the home screen, tap Widgets and choose Gym Coach.', 'Paste the token and tap Save.'],
-  iphone: ['Install Scriptable from the App Store.', 'Copy the script below. In Scriptable, tap the plus sign, paste it and name it Gym Coach.', 'Come back here and copy the token. Run the script once and paste the token.', 'Add a small or medium Scriptable widget to the home screen. Hold it, tap Edit Widget and choose Gym Coach as the script.'],
+  android: ['Install the Gymnivore app on the phone.', 'Hold an empty spot on the home screen, tap Widgets and choose Gymnivore.', 'Paste the token and tap Save.'],
+  iphone: ['Install Scriptable from the App Store.', 'Copy the script below. In Scriptable, tap the plus sign, paste it and name it Gymnivore.', 'Come back here and copy the token. Run the script once and paste the token.', 'Add a small or medium Scriptable widget to the home screen. Hold it, tap Edit Widget and choose Gymnivore as the script.'],
 }
 
 function ShowToken({ made, phone, onClose }: { made: Made; phone: Phone; onClose: () => void }) {

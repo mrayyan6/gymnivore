@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import android.app.NotificationManager
 import android.net.Uri
@@ -20,8 +20,8 @@ class DayActivity : OpenActivity() {
     }
 
     companion object {
-        const val LOOK = "com.mrayyan6.gymcoach.LOOK"
-        const val DONE = "com.mrayyan6.gymcoach.DONE"
+        const val LOOK = "com.mrayyan6.gymnivore.LOOK"
+        const val DONE = "com.mrayyan6.gymnivore.DONE"
         const val DAY = "day"
     }
 }

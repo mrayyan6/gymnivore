@@ -3,15 +3,15 @@ plugins {
 }
 
 // The signing key stays outside the repo. Without these variables the release build is not signed.
-val keystore: String? = System.getenv("GYMCOACH_KEYSTORE")
+val keystore: String? = System.getenv("GYMNIVORE_KEYSTORE")
 
 android {
-    namespace = "com.mrayyan6.gymcoach"
+    namespace = "com.mrayyan6.gymnivore"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "com.mrayyan6.gymcoach"
+        applicationId = "com.mrayyan6.gymnivore"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -22,9 +22,9 @@ android {
         if (keystore != null) {
             create("release") {
                 storeFile = file(keystore)
-                storePassword = System.getenv("GYMCOACH_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("GYMCOACH_KEY_ALIAS")
-                keyPassword = System.getenv("GYMCOACH_KEY_PASSWORD")
+                storePassword = System.getenv("GYMNIVORE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("GYMNIVORE_KEY_ALIAS")
+                keyPassword = System.getenv("GYMNIVORE_KEY_PASSWORD")
             }
         }
     }

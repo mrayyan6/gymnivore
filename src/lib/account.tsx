@@ -12,7 +12,7 @@ export const DEMO_SITE = import.meta.env.MODE === 'demo'
 /** Keeps everything on this device, with no login: always on the demo site, and in `npm run dev` with ?demo. */
 export const DEMO = DEMO_SITE || (import.meta.env.DEV && (new URLSearchParams(location.search).has('demo') || sessionStorage.getItem('demo') === '1'))
 if (DEMO && !DEMO_SITE) sessionStorage.setItem('demo', '1')
-const LAST = 'gymcoach-last-account'
+const LAST = 'gymnivore-last-account'
 /** True while Supabase keeps a login on this device. Signing out removes it. */
 const hasLogin = () => Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k))
 

@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -10,7 +10,7 @@ import android.widget.Button
 import android.widget.TextView
 import kotlin.concurrent.thread
 
-/** Connects Samsung Health, and shows what Gym Coach got from it. Android also opens it to explain why the app asks. */
+/** Connects Samsung Health, and shows what Gymnivore got from it. Android also opens it to explain why the app asks. */
 class HealthActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,7 +81,7 @@ object HealthText {
         val sent = if (last.sentAt > 0) "Last sent by itself: ${time(last.sentAt)}." else if (last.triedAt == 0L) "It has not sent anything by itself yet. The first time can take up to ${HealthJob.HOURS * 2} hours." else "It has not sent anything by itself yet."
         val why = when (last.result) {
             HealthSync.Result.NOT_READ -> "Health Connect did not answer"
-            HealthSync.Result.NOT_SENT -> "Gym Coach could not be reached"
+            HealthSync.Result.NOT_SENT -> "Gymnivore could not be reached"
             HealthSync.Result.REFUSED -> "the token of the widget was refused"
             else -> null
         }
@@ -98,8 +98,8 @@ object HealthText {
     /** Why there is nothing, as exactly as Health Connect lets us know */
     private fun nothing(s: Shared): String {
         val missing = listOfNotNull("steps".takeIf { !s.maySteps }, "exercise".takeIf { !s.mayWorkouts })
-        if (missing.isNotEmpty()) return "Gym Coach may not read ${missing.joinToString(" and ")}. Open Health Connect, then App permissions, then Gym Coach, and allow everything."
-        if (s.lastSteps == null && s.lastWorkout == null) return "Gym Coach is allowed to read, but Health Connect is empty. Samsung Health has not put any steps or workouts in it in the last 30 days.\n\n1. Open Health Connect, then App permissions, then Samsung Health, and allow everything under Allowed to write.\n2. Record a new walk of at least 10 minutes in Samsung Health. Only new workouts are shared.\n3. Tap Check again.\n\nThe sync with Samsung Cloud is something else and does not help here."
+        if (missing.isNotEmpty()) return "Gymnivore may not read ${missing.joinToString(" and ")}. Open Health Connect, then App permissions, then Gymnivore, and allow everything."
+        if (s.lastSteps == null && s.lastWorkout == null) return "Gymnivore is allowed to read, but Health Connect is empty. Samsung Health has not put any steps or workouts in it in the last 30 days.\n\n1. Open Health Connect, then App permissions, then Samsung Health, and allow everything under Allowed to write.\n2. Record a new walk of at least 10 minutes in Samsung Health. Only new workouts are shared.\n3. Tap Check again.\n\nThe sync with Samsung Cloud is something else and does not help here."
         val day = java.time.format.DateTimeFormatter.ofPattern("d MMMM", java.util.Locale.UK)
         return listOfNotNull(
             "Nothing to count in the last 4 days.",
@@ -114,7 +114,7 @@ object HealthText {
         val steps = list.filter { it.kind == "steps" }.maxByOrNull { it.date }
         val workouts = list.count { it.kind != "steps" }
         val text = listOfNotNull(steps?.let { "${"%,d".format(java.util.Locale.UK, it.steps)} steps on ${it.date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.UK)}" }, if (workouts == 1) "1 workout" else if (workouts > 1) "$workouts workouts" else null).joinToString(" and ")
-        if (result == HealthSync.Result.REFUSED) return "Found $text, but the token of the widget is missing or was cancelled. In Gym Coach, open Settings, then Home screen widget, and make a new one."
-        return if (result == HealthSync.Result.NOT_SENT) "Found $text, but Gym Coach could not be reached. It tries again by itself." else "Found $text in the last 4 days. Gym Coach has it.${if (steps == null) " Health Connect has no steps for these days." else ""}"
+        if (result == HealthSync.Result.REFUSED) return "Found $text, but the token of the widget is missing or was cancelled. In Gymnivore, open Settings, then Home screen widget, and make a new one."
+        return if (result == HealthSync.Result.NOT_SENT) "Found $text, but Gymnivore could not be reached. It tries again by itself." else "Found $text in the last 4 days. Gymnivore has it.${if (steps == null) " Health Connect has no steps for these days." else ""}"
     }
 }

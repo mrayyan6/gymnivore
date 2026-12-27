@@ -17,7 +17,7 @@ function PhotoNote({ onYes, onNo }: { onYes: () => void; onNo: () => void }) {
     <div className="space-y-4">
       <h3 className="text-lg font-semibold">Before you send a photo</h3>
       <p>Food photos go to Google's free AI, or to Groq when Google is busy. People at Google may look at them, so do not send photos that show faces.</p>
-      <p className="text-soft">Gym Coach does not keep the photo. You will not be asked again on this device.</p>
+      <p className="text-soft">Gymnivore does not keep the photo. You will not be asked again on this device.</p>
       <div className="flex gap-2"><Button onClick={onNo}>Go back</Button><Button look="main" className="flex-1" onClick={onYes}>I agree, send it</Button></div>
     </div>
   )

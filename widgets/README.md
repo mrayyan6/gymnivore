@@ -1,19 +1,19 @@
-# Gym Coach widgets
+# Gymnivore widgets
 
 A web app cannot put a widget on the home screen, so each phone gets a small helper. Both show the same six items: today's workout, the next exercise, sets, calories, protein, and the monthly goal with this week's workouts.
 
 ## First: put in your own address
 
-The files here use the placeholder `https://gym-coach.example.com`. Replace it with the address of your own site, without a slash at the end, then redeploy the site and build the app:
+The files here use the placeholder `https://gymnivore.example.com`. Replace it with the address of your own site, without a slash at the end, then redeploy the site and build the app:
 
 | File | Where |
 |---|---|
-| `widgets/scriptable/GymCoach.js` | `SITE` near the top |
+| `widgets/scriptable/Gymnivore.js` | `SITE` near the top |
 | `android/app/src/main/res/values/strings.xml` | twice: in `site` and in `asset_statements` |
 
 ## Get a token
 
-1. Open Gym Coach on the phone that will have the widget.
+1. Open Gymnivore on the phone that will have the widget.
 2. Go to Settings, Home screen widget, Add a phone.
 3. Make a token and copy it. It is shown once. If you lose it, cancel it and make a new one.
 
@@ -22,10 +22,10 @@ The token can read the summary of today, and add or update steps and workouts fr
 ## iPhone (Scriptable, iOS 17 or later)
 
 1. Install the free app Scriptable from the App Store.
-2. In Gym Coach, choose iPhone when you add the phone, and tap Copy the script. It is the same text as `scriptable/GymCoach.js`.
-3. In Scriptable, tap the plus sign, paste it, and name the script Gym Coach.
+2. In Gymnivore, choose iPhone when you add the phone, and tap Copy the script. It is the same text as `scriptable/Gymnivore.js`.
+3. In Scriptable, tap the plus sign, paste it, and name the script Gymnivore.
 4. Run it once and paste the token. It is kept in the iPhone's Keychain.
-5. Add a Scriptable widget to the home screen, small or medium. Hold it, tap Edit Widget, and pick Gym Coach as the script.
+5. Add a Scriptable widget to the home screen, small or medium. Hold it, tap Edit Widget, and pick Gymnivore as the script.
 
 Run the script again to change or remove the token. iOS decides when the widget refreshes, usually every 30 minutes or later.
 
@@ -63,7 +63,7 @@ cd android
 sh ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The app is `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to the phone and install it. Then hold an empty spot on the home screen, choose Widgets, then Gym Coach, and paste the token.
+The app is `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to the phone and install it. Then hold an empty spot on the home screen, choose Widgets, then Gymnivore, and paste the token.
 
 ### Make the signing key, once
 
@@ -73,14 +73,14 @@ On Windows, in PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force C:\keys
-keytool -genkeypair -v -keystore C:\keys\gymcoach.jks -alias gymcoach -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -v -keystore C:\keys\gymnivore.jks -alias gymnivore -keyalg RSA -keysize 4096 -validity 10000
 ```
 
 On Linux or Mac:
 
 ```sh
 mkdir -p "$HOME/keys"
-keytool -genkeypair -v -keystore "$HOME/keys/gymcoach.jks" -alias gymcoach -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -v -keystore "$HOME/keys/gymnivore.jks" -alias gymnivore -keyalg RSA -keysize 4096 -validity 10000
 ```
 
 ### Release build, for every version
@@ -88,26 +88,26 @@ keytool -genkeypair -v -keystore "$HOME/keys/gymcoach.jks" -alias gymcoach -keya
 On Windows, in PowerShell, inside the `android` folder:
 
 ```powershell
-$env:GYMCOACH_KEYSTORE = "C:\keys\gymcoach.jks"
-$env:GYMCOACH_KEY_ALIAS = "gymcoach"
-$env:GYMCOACH_KEYSTORE_PASSWORD = (Get-Credential -UserName key -Message "Password of the key file").GetNetworkCredential().Password
-$env:GYMCOACH_KEY_PASSWORD = $env:GYMCOACH_KEYSTORE_PASSWORD
+$env:GYMNIVORE_KEYSTORE = "C:\keys\gymnivore.jks"
+$env:GYMNIVORE_KEY_ALIAS = "gymnivore"
+$env:GYMNIVORE_KEYSTORE_PASSWORD = (Get-Credential -UserName key -Message "Password of the key file").GetNetworkCredential().Password
+$env:GYMNIVORE_KEY_PASSWORD = $env:GYMNIVORE_KEYSTORE_PASSWORD
 .\gradlew.bat assembleRelease
 ```
 
 On Linux or Mac, inside the `android` folder, run this line first. Then type the password and press Enter. You do not see it while you type.
 
 ```sh
-read -rs GYMCOACH_KEYSTORE_PASSWORD
+read -rs GYMNIVORE_KEYSTORE_PASSWORD
 ```
 
 Then:
 
 ```sh
-export GYMCOACH_KEYSTORE="$HOME/keys/gymcoach.jks"
-export GYMCOACH_KEY_ALIAS="gymcoach"
-export GYMCOACH_KEYSTORE_PASSWORD
-export GYMCOACH_KEY_PASSWORD="$GYMCOACH_KEYSTORE_PASSWORD"
+export GYMNIVORE_KEYSTORE="$HOME/keys/gymnivore.jks"
+export GYMNIVORE_KEY_ALIAS="gymnivore"
+export GYMNIVORE_KEYSTORE_PASSWORD
+export GYMNIVORE_KEY_PASSWORD="$GYMNIVORE_KEYSTORE_PASSWORD"
 sh ./gradlew assembleRelease
 ```
 
@@ -124,10 +124,10 @@ A test build and a release build have different keys. Remove one from the phone 
 The app shows an address bar until the site says that it trusts the app. Read the fingerprint of your signing key:
 
 ```
-keytool -list -v -keystore C:\keys\gymcoach.jks -alias gymcoach
+keytool -list -v -keystore C:\keys\gymnivore.jks -alias gymnivore
 ```
 
-On Linux or Mac, use `"$HOME/keys/gymcoach.jks"` as the key file. Copy the text after `SHA256:` into `public/.well-known/assetlinks.json`, in place of `REPLACE_WITH_YOUR_SHA256_FINGERPRINT`. It is 32 pairs of letters and numbers with colons in between. Then deploy the site and open the app again.
+On Linux or Mac, use `"$HOME/keys/gymnivore.jks"` as the key file. Copy the text after `SHA256:` into `public/.well-known/assetlinks.json`, in place of `REPLACE_WITH_YOUR_SHA256_FINGERPRINT`. It is 32 pairs of letters and numbers with colons in between. Then deploy the site and open the app again.
 
 A test build is signed with another key, so it keeps the address bar. Better leave that key out of the file.
 
@@ -137,8 +137,8 @@ A test build is signed with another key, so it keeps the address bar. Better lea
 |---|---|
 | Offline | No connection. The last numbers stay, with the time they came in |
 | From 24 Dec, 18:05 | The numbers are from another day |
-| Open Gym Coach | There are no numbers for today. The app was not opened for two weeks, or it has not synced yet, or the token was cancelled |
+| Open Gymnivore | There are no numbers for today. The app was not opened for two weeks, or it has not synced yet, or the token was cancelled |
 
-The numbers change when Gym Coach has synced and the widget has refreshed, so they can be up to half an hour behind. On Android, the refresh button and opening the app get them sooner.
+The numbers change when Gymnivore has synced and the widget has refreshed, so they can be up to half an hour behind. On Android, the refresh button and opening the app get them sooner.
 
 If the widget has the wrong day around midnight, the time zone in the database is not yours. Change it in `app_today()`, at the top of `supabase/schema.sql`, and run that one statement again in the SQL editor of Supabase.

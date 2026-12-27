@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec

@@ -13,9 +13,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'icon-180.png'],
       manifest: {
-        name: 'Gym Coach',
-        short_name: 'Gym Coach',
-        description: 'Gym Coach: private training and food log',
+        name: 'Gymnivore',
+        short_name: 'Gymnivore',
+        description: 'Gymnivore: private training and food log',
         display: 'standalone',
         start_url: '/',
         background_color: '#07080a',

@@ -43,7 +43,7 @@ export default function PasskeyCard() {
         : <p className="text-soft">This browser does not support fingerprint sign in.</p>}
       <Sheet title="Remove this fingerprint?" open={removing != null} onClose={() => setRemoving(null)}>
         <div className="space-y-3">
-          <p>It can no longer sign in to Gym Coach. You can still use your password and 6 digit code.</p>
+          <p>It can no longer sign in to Gymnivore. You can still use your password and 6 digit code.</p>
           <Button look="danger" className="w-full" onClick={() => { const p = removing; setRemoving(null); if (p) void run(() => supabase.auth.passkey.delete({ passkeyId: p.id }), 'Removed.') }}>Remove</Button>
           <Button className="w-full" onClick={() => setRemoving(null)}>Keep it</Button>
         </div>

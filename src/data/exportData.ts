@@ -10,7 +10,7 @@ const EFFORT = ['No', '1 to 2 more', '3 or more']
 export async function exportJson(): Promise<string> {
   const data: Partial<Record<TableName, Row[]>> = {}
   for (const t of EXPORTED) data[t] = ((await db().table(t).toArray()) as Row[]).filter((r) => !r.deleted)
-  return JSON.stringify({ app: 'Gym Coach', version: 1, exported_on: today(), data }, null, 2)
+  return JSON.stringify({ app: 'Gymnivore', version: 1, exported_on: today(), data }, null, 2)
 }
 
 const cell = (v: string | number | null) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s }

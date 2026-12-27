@@ -8,7 +8,7 @@ export type LocalDb = Dexie & { [K in TableName]: EntityTable<Tables[K], 'id'> }
 
 /** One database per account, so two people on one device never mix. */
 export function openDb(userId: string): LocalDb {
-  const db = new Dexie(`gymcoach-${userId}`) as LocalDb
+  const db = new Dexie(`gymnivore-${userId}`) as LocalDb
   const stores = Object.fromEntries(TABLES.filter((t) => t !== 'activities' && t !== 'my_exercises').map((t) => [t, 'id']))
   db.version(1).stores({
     ...stores, plan_items: 'id, weekday', focuses: 'id, month', workouts: 'id, local_date', sets: 'id, workout_id, local_date, exercise_id, [exercise_id+local_date]',
@@ -28,7 +28,7 @@ export const setWriteListener = (fn: () => void) => { onWrite = fn }
 
 /** The phone's storage did not answer. Nothing was saved. */
 export class StuckError extends Error {}
-const STUCK = 'This is not saved, because the storage of this phone did not answer. Try again. If it happens again, close Gym Coach fully and open it again.'
+const STUCK = 'This is not saved, because the storage of this phone did not answer. Try again. If it happens again, close Gymnivore fully and open it again.'
 /** Sync gives up first, so a save that waits behind it can still go through. */
 export const SAVE_LIMIT = 10_000, SYNC_LIMIT = 5_000
 

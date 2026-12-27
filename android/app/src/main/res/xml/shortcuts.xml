@@ -6,7 +6,7 @@
         android:shortcutShortLabel="@string/reminder_title">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetClass="com.mrayyan6.gymcoach.ReminderActivity"
-            android:targetPackage="com.mrayyan6.gymcoach" />
+            android:targetClass="com.mrayyan6.gymnivore.ReminderActivity"
+            android:targetPackage="com.mrayyan6.gymnivore" />
     </shortcut>
 </shortcuts>

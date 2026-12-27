@@ -3,7 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 import type { WidgetDay } from './snapshot'
 
 /** Runs the iPhone script with simple stand ins for Scriptable's own objects. */
-const code = readFileSync(new URL('../../widgets/scriptable/GymCoach.js', import.meta.url), 'utf8')
+const code = readFileSync(new URL('../../widgets/scriptable/Gymnivore.js', import.meta.url), 'utf8')
 const SITE = code.match(/const SITE = '(.+)'/)![1]
 type Run = (...args: unknown[]) => Promise<void>
 const AsyncFunction = (async () => {}).constructor as new (...args: string[]) => Run
@@ -38,7 +38,7 @@ async function run(reply: Reply, where: { family?: string; inApp?: boolean } = {
 }
 
 it.each(['small', 'medium'])('shows all six items in the %s widget, and opens the site', async (family) => {
-  keychain.set('gymcoach-widget-token', TOKEN)
+  keychain.set('gymnivore-widget-token', TOKEN)
   const { text, url } = await run({ status: 200, body: day }, { family })
   for (const part of ['Upper body', ...(family === 'small' ? ['Abs, chest'] : ['Abs', 'Chest']), 'Next: Lat pulldown', '40 kg x 11', '4 of 17', '1,250', '5 g', 'over', '2 of 4', 'Updated ']) expect(text).toContain(part)
   expect(text).toMatch(/abs/i); if (family === 'medium') expect(text).toContain('Goal: abs'); expect(text).not.toMatch(/undefined|null|NaN|Offline/)
@@ -47,24 +47,24 @@ it.each(['small', 'medium'])('shows all six items in the %s widget, and opens th
   expect([...files.values()].join()).not.toContain(TOKEN)
 })
 it('draws bars for what was eaten, and none without a target or on a site that sends no targets', async () => {
-  keychain.set('gymcoach-widget-token', TOKEN)
+  keychain.set('gymnivore-widget-token', TOKEN)
   const bars = async (o: Partial<WidgetDay>) => (await run({ status: 200, body: { ...day, ...o } })).widths
   expect(await bars({})).toEqual([84, 20, 84, 42, 84, 84])
   expect(await bars({ kcal_target: undefined, protein_target: undefined })).toEqual([84, 20])
   expect(await bars({ kcal_target: 0, protein_left: null, protein_target: null, sets_done: 0, sets_planned: 0 })).toEqual([])
 })
 it('keeps the last numbers with their time when offline or refused, and keeps the token', async () => {
-  keychain.set('gymcoach-widget-token', TOKEN)
+  keychain.set('gymnivore-widget-token', TOKEN)
   await run({ status: 200, body: day })
   expect((await run('offline')).text).toMatch(/Upper body.*Updated \d\d:\d\d\. Offline/)
-  expect((await run({ status: 401, body: { error: 'No access' } })).text).toMatch(/Upper body.*Updated \d\d:\d\d\. Open Gym Coach/)
+  expect((await run({ status: 401, body: { error: 'No access' } })).text).toMatch(/Upper body.*Updated \d\d:\d\d\. Open Gymnivore/)
   expect((await run({ status: 503, body: { error: 'Not available' } })).text).toContain('Offline')
-  files.set('/docs/gymcoach-widget.json', JSON.stringify({ day, at: Date.now() - 86_400_000 }))
+  files.set('/docs/gymnivore-widget.json', JSON.stringify({ day, at: Date.now() - 86_400_000 }))
   expect((await run('offline')).text).toContain('From another day. Offline')
   expect(keychain.size).toBe(1)
 })
 it('copes with missing targets, a rest day and no saved answer', async () => {
-  keychain.set('gymcoach-widget-token', TOKEN)
+  keychain.set('gymnivore-widget-token', TOKEN)
   const rest: WidgetDay = { ...day, workout: 'Rest day', muscles: [], next: null, sets_done: 0, sets_planned: 0, kcal_left: null, protein_left: null, goal: null }
   for (const family of ['small', 'medium']) { const { text } = await run({ status: 200, body: rest }, { family }); expect(text).toContain('Nothing planned'); expect(text).not.toMatch(/undefined|null|NaN/) }
   files.clear()
@@ -76,6 +76,6 @@ it('asks for the token only inside the app, and refuses half of one', async () =
   expect(asked).toEqual([])
   typed = 'abc'; await run('offline', { inApp: true }); expect(keychain.size).toBe(0)
   typed = ` ${TOKEN}\n`; await run({ status: 200, body: day }, { inApp: true })
-  expect(keychain.get('gymcoach-widget-token')).toBe(TOKEN)
+  expect(keychain.get('gymnivore-widget-token')).toBe(TOKEN)
   choices = [2]; await run('offline', { inApp: true }); expect(keychain.size).toBe(0); expect(files.size).toBe(0)
 })

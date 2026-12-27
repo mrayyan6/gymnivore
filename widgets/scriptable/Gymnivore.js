@@ -1,9 +1,9 @@
-// Gym Coach widget for Scriptable. Works as a small and a medium home screen widget.
+// Gymnivore widget for Scriptable. Works as a small and a medium home screen widget.
 // Run it once inside Scriptable to paste the token. Run it again later to change the token.
 
 // CHANGE THIS: the address of your own site, without a slash at the end.
-const SITE = 'https://gym-coach.example.com'
-const KEY = 'gymcoach-widget-token'
+const SITE = 'https://gymnivore.example.com'
+const KEY = 'gymnivore-widget-token'
 const REFRESH_MINUTES = 30
 
 // The same colours as the app: light first, then dark.
@@ -32,14 +32,14 @@ const readToken = () => (Keychain.contains(KEY) ? Keychain.get(KEY) : null)
 
 async function askForToken() {
   const box = new Alert()
-  box.title = 'Gym Coach token'
-  box.message = 'In Gym Coach, open Settings, then Home screen widget, and add this phone. Paste the token here.'
+  box.title = 'Gymnivore token'
+  box.message = 'In Gymnivore, open Settings, then Home screen widget, and add this phone. Paste the token here.'
   box.addSecureTextField('Token')
   box.addAction('Save')
   box.addCancelAction('Cancel')
   if ((await box.presentAlert()) === -1) return
   const token = box.textFieldValue(0).replace(/\s/g, '')
-  if (!/^[\w-]{43,100}$/.test(token)) return say('That is not a full token. Copy it again from Gym Coach.')
+  if (!/^[\w-]{43,100}$/.test(token)) return say('That is not a full token. Copy it again from Gymnivore.')
   Keychain.set(KEY, token)
   forget()
 }
@@ -54,7 +54,7 @@ async function say(text) {
 // Last good answer, kept on this phone only
 
 const files = FileManager.local()
-const cachePath = files.joinPath(files.documentDirectory(), 'gymcoach-widget.json')
+const cachePath = files.joinPath(files.documentDirectory(), 'gymnivore-widget.json')
 const keep = (day) => files.writeString(cachePath, JSON.stringify({ day, at: Date.now() }))
 const forget = () => { if (files.fileExists(cachePath)) files.remove(cachePath) }
 function lastGood() {
@@ -76,7 +76,7 @@ async function load(token) {
     const status = request.response.statusCode
     if (status === 200 && day && typeof day.workout === 'string') { keep(day); return { day, at: Date.now(), problem: null } }
     if (status === 401) problem = 'refused'
-  } catch { /* No internet, or an answer that is not from Gym Coach */ }
+  } catch { /* No internet, or an answer that is not from Gymnivore */ }
   return { day: null, at: null, ...lastGood(), problem }
 }
 
@@ -114,13 +114,13 @@ function status({ at, problem }) {
   const sameDay = then.toDateString() === new Date().toDateString()
   const updated = sameDay ? `Updated ${format(then, 'HH:mm')}` : `From ${format(then, 'd MMM, HH:mm')}`
   if (problem === 'offline') return `${updated}. Offline`
-  if (problem === 'refused') return `${updated}. Open Gym Coach`
+  if (problem === 'refused') return `${updated}. Open Gymnivore`
   return updated
 }
 
 const EMPTY = {
-  offline: 'Gym Coach could not be reached. It tries again by itself.',
-  refused: 'No numbers for today yet. Open Gym Coach once, or check that the token is still active.',
+  offline: 'Gymnivore could not be reached. It tries again by itself.',
+  refused: 'No numbers for today yet. Open Gymnivore once, or check that the token is still active.',
 }
 
 // Drawing
@@ -182,7 +182,7 @@ function newWidget() {
 
 function messageWidget(message) {
   const w = newWidget()
-  text(w, 'Gym Coach', 14, { bold: true })
+  text(w, 'Gymnivore', 14, { bold: true })
   w.addSpacer(4)
   const t = text(w, message, 12)
   t.lineLimit = 6
@@ -264,7 +264,7 @@ function mediumWidget(result) {
 if (config.runsInApp) {
   if (readToken()) {
     const menu = new Alert()
-    menu.title = 'Gym Coach'
+    menu.title = 'Gymnivore'
     menu.addAction('Show the widget')
     menu.addAction('Change the token')
     menu.addDestructiveAction('Remove the token')

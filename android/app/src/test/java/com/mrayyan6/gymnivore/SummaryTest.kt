@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -116,7 +116,7 @@ class SummaryTest {
         assertEquals("Updated 18:05", WidgetText.status(Outcome.OK, then, at("2026-12-24T18:20"), zone))
         assertEquals("Updated 18:05. Offline", WidgetText.status(Outcome.OFFLINE, then, at("2026-12-24T23:59"), zone))
         assertEquals("From 24 Dec, 18:05. Offline", WidgetText.status(Outcome.OFFLINE, then, at("2026-12-25T00:01"), zone))
-        assertEquals("Updated 18:05. Open Gym Coach", WidgetText.status(Outcome.REFUSED, then, at("2026-12-24T19:00"), zone))
+        assertEquals("Updated 18:05. Open Gymnivore", WidgetText.status(Outcome.REFUSED, then, at("2026-12-24T19:00"), zone))
     }
 
     @Test fun `cleans a pasted token and refuses half of one`() {

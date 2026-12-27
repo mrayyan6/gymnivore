@@ -31,7 +31,7 @@ export function SignIn() {
     setBusy(false)
   }
   return (
-    <Frame title="Sign in to Gym Coach" sub="Accounts are made in the Supabase project of this app.">
+    <Frame title="Sign in to Gymnivore" sub="Accounts are made in the Supabase project of this app.">
       {!configured && <Notice tone="warn">The database is not connected yet. Add its address and public key to the settings file.</Notice>}
       {configured && canUsePasskey() && (
         <>
@@ -72,7 +72,7 @@ export function EnterCode() {
   const [factor, setFactor] = useState('')
   useEffect(() => { void supabase.auth.mfa.listFactors().then(({ data }) => setFactor(data?.totp[0]?.id ?? '')) }, [])
   return (
-    <Frame title="Enter your code" sub="Open your authenticator app and type the 6 digits shown for Gym Coach.">
+    <Frame title="Enter your code" sub="Open your authenticator app and type the 6 digits shown for Gymnivore.">
       {factor && <CodeForm factorId={factor} onDone={refresh} />}
       <Button look="quiet" onClick={() => void signOut()}>Use another account</Button>
     </Frame>
@@ -87,7 +87,7 @@ export function SetUpCode() {
     setError('')
     const { data: old } = await supabase.auth.mfa.listFactors()
     for (const f of old?.all ?? []) if (f.status === 'unverified') await supabase.auth.mfa.unenroll({ factorId: f.id })
-    const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', issuer: 'Gym Coach', friendlyName: `Gym Coach ${Date.now()}` })
+    const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', issuer: 'Gymnivore', friendlyName: `Gymnivore ${Date.now()}` })
     if (error) setError(friendly(error.message)); else setSetup({ id: data.id, qr: data.totp.qr_code, secret: data.totp.secret })
   }
   return (

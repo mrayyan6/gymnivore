@@ -66,7 +66,7 @@
             android:name=".DayActivity"
             android:exported="false" />
 
-        <!-- Opens from a link in Gym Coach. It only shows and changes the times. -->
+        <!-- Opens from a link in Gymnivore. It only shows and changes the times. -->
         <activity
             android:name=".ReminderActivity"
             android:exported="true"
@@ -75,7 +75,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="gymcoach" android:host="reminders" />
+                <data android:scheme="gymnivore" android:host="reminders" />
             </intent-filter>
         </activity>
 
@@ -91,7 +91,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Opens from a link in Gym Coach, and from Android when the user asks why the app wants this. -->
+        <!-- Opens from a link in Gymnivore, and from Android when the user asks why the app wants this. -->
         <activity
             android:name=".HealthActivity"
             android:exported="true"
@@ -100,7 +100,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="gymcoach" android:host="health" />
+                <data android:scheme="gymnivore" android:host="health" />
             </intent-filter>
         </activity>
         <activity-alias

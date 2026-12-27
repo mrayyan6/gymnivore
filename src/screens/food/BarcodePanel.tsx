@@ -38,7 +38,7 @@ function Camera({ onCode }: { onCode: (code: string) => void }) {
     void run()
     return () => { over = true; clearTimeout(timer); stop() }
   }, [onCode])
-  if (state === 'refused') return <Notice tone="warn">Gym Coach may not use the camera. Allow it in the settings of your phone, or type the number below.</Notice>
+  if (state === 'refused') return <Notice tone="warn">Gymnivore may not use the camera. Allow it in the settings of your phone, or type the number below.</Notice>
   if (state === 'none') return <Notice tone="warn">The camera did not start. Take a photo of the barcode, or type the number below.</Notice>
   return (
     <div className="relative overflow-hidden rounded-2xl border border-line bg-black">
@@ -93,7 +93,7 @@ export function BarcodePanel({ foods, onAdd }: SourceProps) {
   if (step.at === 'done') return (
     <div className="space-y-4">
       {back}
-      <Notice tone="warn">{step.result.at === 'failed' ? 'The product list could not be reached.' : 'This product is not in the list yet, or its calories are missing.'} Type in the numbers for one portion from the packet. Gym Coach remembers them for the next scan.</Notice>
+      <Notice tone="warn">{step.result.at === 'failed' ? 'The product list could not be reached.' : 'This product is not in the list yet, or its calories are missing.'} Type in the numbers for one portion from the packet. Gymnivore remembers them for the next scan.</Notice>
       <ManualPanel foods={foods} onAdd={onAdd} barcode={step.code} name={step.result.at === 'unknown' ? step.result.name : ''} />
     </div>
   )

@@ -107,7 +107,7 @@ function UsedFor({ settings, save }: Part) {
   }
   return (
     <Card className="space-y-3">
-      <h2 className="text-lg font-bold">What you use Gym Coach for</h2>
+      <h2 className="text-lg font-bold">What you use Gymnivore for</h2>
       <Choice<'both' | 'food'> label="Show" value={settings.food_only ? 'food' : 'both'} onChange={pick} options={[{ value: 'both', label: 'Gym and food' }, { value: 'food', label: 'Only food' }]} />
       <p className="text-sm text-soft">Only food hides the workouts. Nothing is deleted, and you can switch back. Tap Suggest targets again after you change this.</p>
     </Card>

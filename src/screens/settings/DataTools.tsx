@@ -164,8 +164,8 @@ function ExportCard({ foodOnly }: { foodOnly: boolean }) {
       <h2 className="text-lg font-bold">Export your data</h2>
       <p className="mb-3 text-soft">The full copy has everything except photos and widget tokens.{!foodOnly && ' The sets file opens in a spreadsheet.'}</p>
       <div className="flex flex-wrap gap-2">
-        <Button disabled={state.busy} onClick={() => void send(`gymcoach-${today()}.json`, 'application/json', exportJson)}>Full copy (JSON)</Button>
-        {!foodOnly && <Button disabled={state.busy} onClick={() => void send(`gymcoach-sets-${today()}.csv`, 'text/csv', exportSetsCsv)}>Sets (CSV)</Button>}
+        <Button disabled={state.busy} onClick={() => void send(`gymnivore-${today()}.json`, 'application/json', exportJson)}>Full copy (JSON)</Button>
+        {!foodOnly && <Button disabled={state.busy} onClick={() => void send(`gymnivore-sets-${today()}.csv`, 'text/csv', exportSetsCsv)}>Sets (CSV)</Button>}
       </div>
       {state.text && <div className="mt-3"><Notice tone={state.tone}>{state.text}</Notice></div>}
     </Card>

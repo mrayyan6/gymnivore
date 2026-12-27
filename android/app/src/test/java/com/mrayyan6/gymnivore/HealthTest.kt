@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
@@ -42,7 +42,7 @@ class HealthTest {
     }
 
     @Test fun `says what was found`() {
-        assertEquals("Found 10,000 steps on Thursday and 1 workout in the last 4 days. Gym Coach has it.", HealthText.found(listOf(steps, game), HealthSync.Result.SENT))
+        assertEquals("Found 10,000 steps on Thursday and 1 workout in the last 4 days. Gymnivore has it.", HealthText.found(listOf(steps, game), HealthSync.Result.SENT))
         assertTrue(HealthText.found(emptyList(), HealthSync.Result.NOTHING).startsWith("Nothing is shared yet"))
         assertTrue(HealthText.found(listOf(game), HealthSync.Result.NOT_SENT).contains("could not be reached"))
         assertTrue(HealthText.found(listOf(game), HealthSync.Result.SENT).endsWith("Health Connect has no steps for these days."))
@@ -61,7 +61,7 @@ class HealthTest {
     @Test fun `says why nothing was found`() {
         fun why(s: Shared) = HealthText.found(emptyList(), HealthSync.Result.NOTHING, s)
         assertTrue(why(Shared(true, true, null, null, 0)).contains("Health Connect is empty"))
-        assertTrue(why(Shared(false, true, null, day, 1)).startsWith("Gym Coach may not read steps."))
+        assertTrue(why(Shared(false, true, null, day, 1)).startsWith("Gymnivore may not read steps."))
         assertEquals("Nothing to count in the last 4 days. Health Connect has workouts, but no steps. 2 workouts are left out on purpose: gym training and yoga do not raise your calories, and anything under 10 minutes, or 5 for a run, is too short.", why(Shared(true, true, null, day, 2)))
         assertEquals("Nothing to count in the last 4 days. The last steps in Health Connect are from 31 December. The last workout is from 31 December.", why(Shared(true, true, day, day, 0)))
     }

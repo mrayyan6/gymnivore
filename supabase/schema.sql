@@ -1,4 +1,4 @@
--- Gym Coach: the whole database in one file.
+-- Gymnivore: the whole database in one file.
 --
 -- This is Postgres on Supabase (https://supabase.com). It needs the auth and storage parts of Supabase, so a plain Postgres server is not enough.
 --

@@ -82,7 +82,7 @@ function Shell() {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
       <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-52 shrink-0 flex-col gap-1 border-r border-line px-3 py-5 md:flex">
-        <p className="mb-4 px-3 text-xl font-bold">Gym Coach</p>
+        <p className="mb-4 px-3 text-xl font-bold">Gymnivore</p>
         {[...main, ...more].map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={(s) => cx(link(to)(s), 'min-h-11 gap-3 px-3 font-medium')}><Icon size={20} />{label}</NavLink>)}
         <div className="mt-auto"><SyncBadge /></div>
       </nav>
@@ -90,7 +90,7 @@ function Shell() {
         <UpdateBar />
         {DemoBanner && <Suspense fallback={null}><DemoBanner /></Suspense>}
         <div className="relative z-10 flex items-center gap-1 pt-[max(0.25rem,env(safe-area-inset-top))] pr-2 pl-4 md:hidden">
-          <p className="mr-auto flex items-center gap-2 font-bold"><Mark />Gym Coach</p>
+          <p className="mr-auto flex items-center gap-2 font-bold"><Mark />Gymnivore</p>
           <SyncBadge />
           {more.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={(s) => cx(link(to)(s), 'min-h-11 min-w-14 flex-col justify-center text-xs font-medium')}><Icon size={21} />{label}</NavLink>)}
         </div>
@@ -120,7 +120,7 @@ function Shell() {
 
 export default function App() {
   const { stage } = useAccount()
-  if (stage === 'loading') return <p className="grid min-h-dvh place-items-center text-soft">Opening Gym Coach</p>
+  if (stage === 'loading') return <p className="grid min-h-dvh place-items-center text-soft">Opening Gymnivore</p>
   if (stage === 'signin') return <SignIn />
   if (stage === 'enrol') return <SetUpCode />
   if (stage === 'code') return <EnterCode />

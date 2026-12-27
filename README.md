@@ -1,47 +1,89 @@
-# Gym Coach
+<div align="center">
 
-A private training and food log for your phone that you host yourself, with your own database and your own AI keys.
+# Gymnivore
 
-**Training**
+**Your training and your food in one app, on your own server.**
 
-- A weekly plan, with a weight and reps to aim for in each set, worked out from your last sessions
-- Log a set with one tap, or type it, for example `3x10 at 20`
-- Drawings that show each exercise, with steps, common mistakes and a video
-- A goal for each month, such as more abs, that changes the plan only for that month
-- An AI coach that answers questions and suggests changes. Nothing changes until you approve it
+It tells you the next weight for every set, estimates calories from a photo, and works without signal in the gym.
 
-**Food**
+[**Try the demo**](https://gymnivore.vercel.app) (no account needed) · [Set up your own](#set-up-your-own) · [Android app](#android-app)
 
-- Add food with a photo, in your own words, from a search list, or by typing the numbers
-- Barcode scanner (**still being tested**, so compare the numbers with the packet)
-- Calories, protein, carbs and fat for each day, and a weekly view
+[![CI](https://github.com/mrayyan6/gymnivore/actions/workflows/ci.yml/badge.svg)](https://github.com/mrayyan6/gymnivore/actions/workflows/ci.yml)
+[![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue.svg)](LICENSE)
 
-**On your phone**
+<img src="docs/images/demo.gif" width="300" alt="A short tour: ticking off sets, a moving exercise drawing, adding a meal in words, asking the coach, and the weekly progress">
 
-- Works offline and syncs when you are back online
-- Installs from the browser like an app
-- Home screen widget for Android, and for iPhone through the free app Scriptable
-- Android app with workout reminders, and steps and workouts from Samsung Health
-- A food only mode that hides the gym part
-
-## Screenshots
+</div>
 
 | Today | Food | Progress | Exercise |
 |---|---|---|---|
 | <img src="docs/images/today.png" width="200" alt="Today screen with the sets done for each muscle and the next exercise with its weight and reps"> | <img src="docs/images/food.png" width="200" alt="Food screen with the calories and protein left today and buttons to add food"> | <img src="docs/images/progress.png" width="200" alt="Progress screen with the calories of each day of the week as bars, and the workouts done"> | <img src="docs/images/exercise.png" width="200" alt="Exercise page with a drawing of the movement and the steps"> |
 
-## Try it in a minute
+## Why one app
+
+Gym apps do not know what you ate, and food apps do not know what you lifted. Here they work together. Add a bike ride and your calorie target goes up that day. Hit the top of your rep range and the next session gets heavier.
+
+## What it does
+
+**Training**
+
+- The weight and reps to aim for in each set, worked out from your last sessions, with the reason next to it
+- One tap to log a set, or type it, for example `3x10 at 20`
+- A moving drawing of each exercise, with steps, common mistakes and a video
+- A goal for each month, such as more abs, that leaves your normal plan alone
+
+**Food**
+
+- Take a photo or describe a meal, and get calories with a likely range instead of one number that looks exact
+- Search, your own dishes, and a barcode scanner (**still being tested**, so compare the numbers with the packet)
+- Calories, protein, carbs and fat for each day and week
+
+**On your phone**
+
+- Saves on the phone first and syncs later, so bad signal never stops you
+- Android home screen widget, workout reminders, and steps and workouts from Samsung Health
+- An iPhone widget through the free app Scriptable
+- A food only mode that hides the gym part
+
+**AI, on your terms**
+
+- An AI coach that suggests changes. Nothing changes until you approve it
+- Weights, sets and targets are worked out by normal code, not by AI
+- Your own free keys, or no AI at all
+
+## How it compares
+
+There are other good open source trackers. This is what each README says, checked on 27 December 2026.
+
+| | Gymnivore | [GymCoach](https://github.com/gymcoach-app/gymcoach) | [Lyftr](https://github.com/Cawlumm/lyftr) |
+|---|:---:|:---:|:---:|
+| Workout log that works offline | Yes | Yes | Yes |
+| Food log | Yes | Not listed | Yes |
+| Calories from a photo | Yes | Not listed | Not listed |
+| AI coach | Yes | Yes | Not listed |
+| Android home screen widget | Yes | Not listed | Not listed |
+| Steps from Samsung Health | Yes | Not listed | Not listed |
+| Apple Health | Not yet | Import a file | Not listed |
+| Setup with Docker | No, Supabase and Vercel | Yes | Yes |
+| AI on your own computer | No | Yes | Not listed |
+| Languages | English | 11 | 2 |
+
+**Pick GymCoach** if you want Docker, a local AI model or ready made programs such as 5/3/1. **Pick Lyftr** if you want the simplest setup and over 800 exercises. **Pick this one** if you want food and training to work together.
+
+## Try it on your computer
 
 You need [Node.js](https://nodejs.org) 24, or 22.22 and newer in the 22 line.
 
 ```sh
-git clone https://github.com/mrayyan6/gym-coach.git
-cd gym-coach
+git clone https://github.com/mrayyan6/gymnivore.git
+cd gymnivore
 npm ci
 npm run dev
 ```
 
-Open http://localhost:5173/?demo (with `?demo` at the end). This demo needs no login, no keys and no database. It starts with an example plan, your entries stay in your browser, and the AI answers are made up samples. Only videos and barcode lookups use the internet. The demo stays on in that browser tab, so open a new tab to leave it.
+Open http://localhost:5173/?demo (with `?demo` at the end). It needs no login, no keys and no database. The history and the AI answers are samples, your entries stay in your browser, and the demo starts again each day. It stays on in that browser tab, so open a new tab to leave it.
+
+To put the demo online yourself, run `npm run build:demo` and host the `dist` folder. A normal build has no demo in it.
 
 ## You need your own AI keys
 
@@ -128,10 +170,10 @@ You need JDK 21 and the Android SDK with platform 36 and build tools 36.0.0, and
 
 ### Change this first
 
-- `android/app/src/main/res/values/strings.xml`: put the address of your site in place of `https://gym-coach.example.com`, in **two** places: `site` and `asset_statements`. Leave out the slash at the end.
+- `android/app/src/main/res/values/strings.xml`: put the address of your site in place of `https://gymnivore.example.com`, in **two** places: `site` and `asset_statements`. Leave out the slash at the end.
 - `public/.well-known/assetlinks.json`: put in the SHA-256 fingerprint of your signing key, then redeploy the site. Without it the app works, but shows an address bar.
 
-Keep the package name `com.mrayyan6.gymcoach`, because the website links to the app by that name.
+Keep the package name `com.mrayyan6.gymnivore`, because the website links to the app by that name.
 
 ### Debug build
 
@@ -157,8 +199,8 @@ The app is then in `android/app/build/outputs/apk/debug`.
 Make a key once. Keep it outside this folder and make a copy of it, because an update only installs over an app signed with the same key.
 
 ```sh
-keytool -genkeypair -v -keystore gymcoach.jks -alias gymcoach -keyalg RSA -keysize 4096 -validity 10000
-keytool -list -v -keystore gymcoach.jks -alias gymcoach
+keytool -genkeypair -v -keystore gymnivore.jks -alias gymnivore -keyalg RSA -keysize 4096 -validity 10000
+keytool -list -v -keystore gymnivore.jks -alias gymnivore
 ```
 
 The second command shows the SHA256 fingerprint for `assetlinks.json`.
@@ -166,21 +208,21 @@ The second command shows the SHA256 fingerprint for `assetlinks.json`.
 Windows (PowerShell), inside `android`:
 
 ```powershell
-$env:GYMCOACH_KEYSTORE = "C:\keys\gymcoach.jks"
-$env:GYMCOACH_KEY_ALIAS = "gymcoach"
-$env:GYMCOACH_KEYSTORE_PASSWORD = (Get-Credential -UserName key -Message "Password of the key file").GetNetworkCredential().Password
-$env:GYMCOACH_KEY_PASSWORD = $env:GYMCOACH_KEYSTORE_PASSWORD
+$env:GYMNIVORE_KEYSTORE = "C:\keys\gymnivore.jks"
+$env:GYMNIVORE_KEY_ALIAS = "gymnivore"
+$env:GYMNIVORE_KEYSTORE_PASSWORD = (Get-Credential -UserName key -Message "Password of the key file").GetNetworkCredential().Password
+$env:GYMNIVORE_KEY_PASSWORD = $env:GYMNIVORE_KEYSTORE_PASSWORD
 .\gradlew.bat assembleRelease
 ```
 
 Linux or Mac (bash or zsh), inside `android`:
 
 ```sh
-export GYMCOACH_KEYSTORE="$HOME/keys/gymcoach.jks"
-export GYMCOACH_KEY_ALIAS=gymcoach
-printf "Password of the key file: "; read -rs GYMCOACH_KEYSTORE_PASSWORD; echo
-export GYMCOACH_KEYSTORE_PASSWORD
-export GYMCOACH_KEY_PASSWORD="$GYMCOACH_KEYSTORE_PASSWORD"
+export GYMNIVORE_KEYSTORE="$HOME/keys/gymnivore.jks"
+export GYMNIVORE_KEY_ALIAS=gymnivore
+printf "Password of the key file: "; read -rs GYMNIVORE_KEYSTORE_PASSWORD; echo
+export GYMNIVORE_KEYSTORE_PASSWORD
+export GYMNIVORE_KEY_PASSWORD="$GYMNIVORE_KEYSTORE_PASSWORD"
 ./gradlew assembleRelease
 ```
 
@@ -188,7 +230,7 @@ The app is then in `android/app/build/outputs/apk/release`.
 
 [widgets/README.md](widgets/README.md) explains how to connect the widget with a token, on Android and on iPhone. Reminders and Samsung Health use the same token, so set up the widget first.
 
-For iPhone, change `SITE` at the top of `widgets/scriptable/GymCoach.js` to the address of your site and redeploy, because the app gives that script to the phone.
+For iPhone, change `SITE` at the top of `widgets/scriptable/Gymnivore.js` to the address of your site and redeploy, because the app gives that script to the phone.
 
 ## Make it yours
 

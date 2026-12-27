@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import android.Manifest
 import android.app.Activity
@@ -12,7 +12,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 
-/** Switches the reminders on or off and sets their times. Opens once by itself, and later from Settings in Gym Coach. */
+/** Switches the reminders on or off and sets their times. Opens once by itself, and later from Settings in Gymnivore. */
 class ReminderActivity : Activity() {
     private val store by lazy { ReminderStore(this) }
     private var morning = 0

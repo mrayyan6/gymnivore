@@ -1,4 +1,4 @@
-package com.mrayyan6.gymcoach
+package com.mrayyan6.gymnivore
 
 import java.time.LocalTime
 import java.time.ZonedDateTime

@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 
-const CODE = 'https://github.com/mrayyan6/gym-coach'
+const CODE = 'https://github.com/mrayyan6/gymnivore'
 
 /** Says what is real and what is not. Shown on every page of the demo. */
 export default function DemoBanner() {
