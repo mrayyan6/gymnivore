@@ -7,9 +7,11 @@ import { BASE_PLAN, STARTING_EQUIPMENT } from '@/data/basePlan'
 import { EQUIPMENT_TYPES } from '@/data/exercises'
 import type { UserSettings } from '@/data/types'
 
-/** Development only: `npm run dev` with ?demo keeps everything on this device, with no login. Removed from the real build. */
-export const DEMO = import.meta.env.DEV && (new URLSearchParams(location.search).has('demo') || sessionStorage.getItem('demo') === '1')
-if (DEMO) sessionStorage.setItem('demo', '1')
+/** Only true in `npm run build:demo`. A normal build leaves out the demo and everything it needs. */
+export const DEMO_SITE = import.meta.env.MODE === 'demo'
+/** Keeps everything on this device, with no login: always on the demo site, and in `npm run dev` with ?demo. */
+export const DEMO = DEMO_SITE || (import.meta.env.DEV && (new URLSearchParams(location.search).has('demo') || sessionStorage.getItem('demo') === '1'))
+if (DEMO && !DEMO_SITE) sessionStorage.setItem('demo', '1')
 const LAST = 'gymcoach-last-account'
 /** True while Supabase keeps a login on this device. Signing out removes it. */
 const hasLogin = () => Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k))
@@ -78,7 +80,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const refresh = useCallback(async () => {
-    if (DEMO) { openAccount('demo'); await seed('demo'); ready.current = true; setUserId('demo'); return setStage('ready') }
+    if (DEMO) { openAccount('demo'); await (await import('@/demo/fill')).fillDemo(); ready.current = true; setUserId('demo'); return setStage('ready') }
     if (!configured) return setStage('signin')
     const last = localStorage.getItem(LAST)
     // No signal: keep working from this device. The server still refuses everything until the login is renewed.

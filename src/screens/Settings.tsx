@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { exercise } from '@/data/exercises'
 import type { BodyLog, PlanItem, Theme, UserSettings } from '@/data/types'
-import { DEMO, useAccount, type SyncState } from '@/lib/account'
+import { DEMO, DEMO_SITE, useAccount, type SyncState } from '@/lib/account'
 import { formatDate, fromDate, toDate, today } from '@/lib/dates'
 import { db } from '@/lib/db'
 import { updateSettings, useRows, useSettings } from '@/lib/useData'
@@ -46,7 +46,7 @@ export default function Settings() {
           <Choice<Theme> label="Theme" value={settings.theme} onChange={(theme) => void save({ theme })} options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
         </Card>
         <PasskeyCard />
-        {!foodOnly && <><WidgetCard /><ReminderCard /><HealthCard /></>}
+        {!foodOnly && !DEMO_SITE && <><WidgetCard /><ReminderCard /><HealthCard /></>}
         <DataTools foodOnly={foodOnly} />
         {!DEMO && <AccountCard />}
       </div>

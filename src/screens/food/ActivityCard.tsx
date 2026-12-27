@@ -3,6 +3,7 @@ import { Image, Pencil, Plus, Trash2 } from 'lucide-react'
 import { shrinkPhoto } from '@/ai/photo'
 import type { AiOutput } from '@/ai/contract'
 import type { Activity, ActivityKind, BodyLog } from '@/data/types'
+import { DEMO_SITE } from '@/lib/account'
 import { addDays, formatDate, today } from '@/lib/dates'
 import { change, save } from '@/lib/db'
 import { ACTIVITIES, activityText, burned, latestWeight, LIMITS } from '@/rules/activity'
@@ -104,7 +105,7 @@ function ActivityForm({ id, start, date, activities, kg, foodOnly, onClose }: { 
       {!id && (
         <div className="space-y-2">
           <div className="grid"><PickButton main label="Read a screenshot" icon={Image} onPick={(f) => void readPhoto(f)} /></div>
-          <p className="text-sm text-soft">From Samsung Health or any other sports app. The picture goes to Google's free AI, or to Groq when Google is busy, and Gym Coach does not keep it.</p>
+          <p className="text-sm text-soft">From Samsung Health or any other sports app. {DEMO_SITE ? 'In this demo the picture stays in your browser.' : "The picture goes to Google's free AI, or to Groq when Google is busy, and Gym Coach does not keep it."}</p>
         </div>
       )}
       {note && <Notice tone={note.tone}>{note.text}</Notice>}

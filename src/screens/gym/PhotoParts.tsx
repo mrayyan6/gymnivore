@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Camera, Image } from 'lucide-react'
 import type { Equipment } from '@/data/types'
+import { DEMO_SITE } from '@/lib/account'
 import { db } from '@/lib/db'
 import { Button, Notice } from '@/ui/kit'
 import { bucket } from './bucket'
@@ -27,7 +28,7 @@ const NOTE = 'photo-note'
 export const useNoteSeen = () => useLiveQuery(async () => (await db().meta.get(NOTE))?.value === true)
 export const PhotoNote = () => (
   <Notice>
-    <span className="mb-2 block">Photos go to Google's free AI, or to Groq when Google is busy. Google may use them to improve its products, and people there may see them. Keep faces and private things out of the picture.</span>
+    <span className="mb-2 block">{DEMO_SITE ? 'In this demo the photo stays in your browser.' : "Photos go to Google's free AI, or to Groq when Google is busy. Google may use them to improve its products, and people there may see them. Keep faces and private things out of the picture."}</span>
     <Button onClick={() => void db().meta.put({ key: NOTE, value: true })}>OK</Button>
   </Notice>
 )

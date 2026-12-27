@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 const OFFLINE = 'The AI needs internet. You can still enter it by hand.'
 /** Asks the server. Never throws: every failure comes back as a sentence to show. */
 export async function askAi<T extends Task>(task: T, input: AiInput<T>): Promise<AiReply<T>> {
-  if (import.meta.env.DEV && DEMO) { const { demoAnswer } = await import('./demo'); return demoAnswer(task) }
+  if ((import.meta.env.DEV || import.meta.env.MODE === 'demo') && DEMO) { const { demoAnswer } = await import('./demo'); return demoAnswer(task) }
   if (!navigator.onLine) return { ok: false, error: OFFLINE }
   const { data } = await supabase.auth.getSession()
   if (!data.session) return { ok: false, error: 'Sign in again to use the AI.' }

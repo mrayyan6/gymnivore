@@ -14,6 +14,8 @@ import { Button, cx } from '@/ui/kit'
 
 // Today and Food open at once. The rest is loaded when it is needed, and kept on the phone for the gym without internet.
 const CalendarScreen = lazy(() => import('@/screens/Calendar')), Gym = lazy(() => import('@/screens/Gym')), Plan = lazy(() => import('@/screens/Plan'))
+// Written out here, so a normal build can leave the banner out.
+const DemoBanner = import.meta.env.MODE === 'demo' ? lazy(() => import('@/demo/Banner')) : null
 const Progress = lazy(() => import('@/screens/Progress')), SettingsScreen = lazy(() => import('@/screens/Settings'))
 
 const MAIN = [
@@ -86,6 +88,7 @@ function Shell() {
       </nav>
       <div className="flex min-w-0 flex-1 flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <UpdateBar />
+        {DemoBanner && <Suspense fallback={null}><DemoBanner /></Suspense>}
         <div className="relative z-10 flex items-center gap-1 pt-[max(0.25rem,env(safe-area-inset-top))] pr-2 pl-4 md:hidden">
           <p className="mr-auto flex items-center gap-2 font-bold"><Mark />Gym Coach</p>
           <SyncBadge />

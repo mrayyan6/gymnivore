@@ -1,9 +1,9 @@
 import type { AiOutput, AiReply, Task } from './contract'
 
-/** Sample answers for `npm run dev` with ?demo. Not part of the real build. */
+/** Sample answers for the demo. Not part of a normal build. */
 const SAMPLES: { [T in Task]: AiOutput<T> } = {
   food: { items: [
-    { name: 'Chicken biryani', portion: '1 full plate', grams: 350, kcal_low: 480, kcal: 580, kcal_high: 740, protein_g: 26, carbs_g: 72, fat_g: 20, assumption: 'Normal oil, one piece of chicken' },
+    { name: 'Chicken biryani', portion: '1 full plate', grams: 350, kcal_low: 480, kcal: 580, kcal_high: 740, protein_g: 26, carbs_g: 72, fat_g: 20, assumption: 'this is a sample. The demo does not look at your photo or text' },
     { name: 'Raita', portion: '1 small bowl', grams: 100, kcal_low: 50, kcal: 65, kcal_high: 90, protein_g: 3, carbs_g: 6, fat_g: 3, assumption: 'Full fat yoghurt' },
   ], question: 'How many pieces of chicken?', problem: 'none' },
   machine: { candidates: [{ type: 'chest_fly_machine', evidence: 'Two upright arms with pads and a weight stack' }, { type: 'chest_press_machine', evidence: 'Seat with a back pad' }], label_text: 'PEC DECK', problem: 'none' },

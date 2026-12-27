@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { DEMO_SITE } from '@/lib/account'
 import { db } from '@/lib/db'
 import { Button, Field, Notice } from '@/ui/kit'
 import { ANSWER_MAX, readAnswer, TEXT_MAX, withAnswer, type FoodAnswer } from './estimate'
@@ -66,7 +67,7 @@ export function EstimatePanel({ foods, onAdd, goTo, firstPhoto }: SourceProps) {
     </div>
   )
   return (
-    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (photo && !agreed) setAsking(true); else void send(text) }}>
+    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (photo && !agreed && !DEMO_SITE) setAsking(true); else void send(text) }}>
       <PhotoPicker {...picker} />
       <label className="block">
         <span className="mb-1 block font-medium">{photo ? 'Describe it (optional)' : 'Or describe what you ate'}</span>
